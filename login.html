@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>登录 · Flowlist</title>
+    <meta name="description" content="登录 Flowlist，继续你的云端待办清单。" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/auth.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('flowlist.theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="auth-page">
+    <section class="auth-art">
+      <a class="brand" href="/" aria-label="回到 Flowlist 首页">
+        <span class="brand-mark">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+        </span>
+        <span>Flowlist</span>
+      </a>
+
+      <button class="theme-toggle auth-theme" type="button" data-theme-toggle aria-label="切换深色模式">
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+          />
+        </svg>
+      </button>
+
+      <div class="auth-art-body">
+        <h2>把今天，<br /><em>理清楚。</em></h2>
+        <p>登录后，你昨天写下的清单会原样在这里等你。做完一件，就划掉一件。</p>
+        <ul class="art-points">
+          <li>
+            <span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+            云端自动保存，换设备也不丢
+          </li>
+          <li>
+            <span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+            全部 / 进行中 / 已完成 三种视图
+          </li>
+          <li>
+            <span class="tick"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+            亮色与夜间模式，随心切换
+          </li>
+        </ul>
+      </div>
+
+      <div class="art-card">
+        <span class="tick">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+        </span>
+        <div>
+          <b>完成项目报告初稿</b>
+          <span>刚刚完成 · 今日 2/5</span>
+        </div>
+      </div>
+
+      <p class="auth-art-footer">Flowlist · 专注当下的一件小事</p>
+      <p class="art-mobile-tag">把今天，理清楚。</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <a class="brand auth-mobile-brand" href="/">
+          <span class="brand-mark">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          </span>
+          <span>Flowlist</span>
+        </a>
+
+        <h1>欢迎回来</h1>
+        <p class="auth-sub">登录后继续你的清单。</p>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <div class="field">
+            <label for="login-username">用户名</label>
+            <div class="control">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 21c0-4 3.58-6 8-6s8 2 8 6" />
+              </svg>
+              <input
+                id="login-username"
+                name="username"
+                type="text"
+                placeholder="请输入用户名"
+                autocomplete="username"
+                autocapitalize="off"
+                spellcheck="false"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="login-password">密码</label>
+            <div class="control control--password">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="11" width="16" height="10" rx="2" />
+                <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+              </svg>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                placeholder="请输入密码"
+                autocomplete="current-password"
+                required
+              />
+              <button class="eye-toggle" type="button" data-eye aria-label="显示密码">
+                <svg class="icon icon-on" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon icon-off" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="m3 3 18 18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <p class="form-error" id="login-error" role="alert" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 8v5M12 16.5v.01" />
+            </svg>
+            <span></span>
+          </p>
+
+          <button class="btn btn-primary btn-block" id="login-submit" type="submit">
+            <span class="btn-label">登录</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="demo-hint">
+          <span>演示账号 <code>demo</code> / <code>demo1234</code></span>
+          <button class="demo-fill" type="button" data-demo-fill>一键填入</button>
+        </div>
+
+        <p class="auth-switch">还没有账号？<a href="/register" id="to-register">创建一个</a></p>
+        <p class="auth-legal">本项目为《互联网应用开发技术》课程实验，数据仅用于功能演示。</p>
+      </div>
+    </section>
+
+    <script src="/assets/common.js"></script>
+    <script src="/assets/auth.js"></script>
+  </body>
+</html>

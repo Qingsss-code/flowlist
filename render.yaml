@@ -1,0 +1,24 @@
+# Render 备用部署配置（Netlify 注册也失败时用）
+#
+# 用法 A：Render Dashboard → New → Blueprint → 选择本仓库，会自动读取此文件。
+# 用法 B：New → Web Service → 手动填 Build Command / Start Command，
+#         Instance Type 选 Free，然后添加 DATABASE_URL 环境变量。
+#
+# 注意：Render 免费 Web Service 15 分钟无访问会休眠，下次打开约需 1 分钟唤醒。
+services:
+  - type: web
+    name: flowlist
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: node scripts/dev-server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false

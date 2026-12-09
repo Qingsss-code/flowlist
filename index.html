@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Flowlist · 把今天理清楚</title>
+    <meta
+      name="description"
+      content="Flowlist 流光清单：一款安静、顺手的云端待办清单。登录后自动保存，支持完成度统计、筛选与亮暗双主题。"
+    />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/landing.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('flowlist.theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="landing">
+    <header class="nav" id="site-nav">
+      <div class="nav-inner">
+        <a class="brand" href="/" aria-label="Flowlist 首页">
+          <span class="brand-mark">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <span>Flowlist</span>
+        </a>
+
+        <nav class="nav-links" aria-label="页面导航">
+          <a href="#features">功能</a>
+          <a href="#design">完成度</a>
+          <a href="#start">开始使用</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+          <a class="btn btn-ghost" href="/login">登录</a>
+          <a class="btn btn-primary" href="/register" data-cta>
+            <span data-cta-label>免费开始</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 首屏 -->
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Flowlist 2.0 · 云端同步
+          </span>
+          <h1>
+            把今天，<br />
+            <span class="gradient-text">理清楚。</span>
+          </h1>
+          <p class="lede">
+            一个安静、顺手的待办清单。登录后自动保存到云端，手机和电脑随时接着做，只留下「完成」这一件小事。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="/register" data-cta>
+              <span data-cta-label>免费开始</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-quiet btn-lg" href="/login">已有账号，登录</a>
+          </div>
+          <ul class="hero-points">
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              中文友好
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              亮 / 暗双主题
+            </li>
+            <li>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              数据保存在 Neon
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-glow"></div>
+          <div class="preview-tilt">
+            <div class="preview">
+              <div class="preview-top">
+                <div>
+                  <p class="preview-date">12 月 7 日 · 星期日</p>
+                  <p class="preview-title">今天</p>
+                </div>
+                <div class="preview-ring">
+                  <svg viewBox="0 0 64 64">
+                    <defs>
+                      <linearGradient id="previewRing" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#0a84ff" />
+                        <stop offset="1" stop-color="#bf5af2" />
+                      </linearGradient>
+                    </defs>
+                    <circle class="ring-track" cx="32" cy="32" r="26" />
+                    <circle class="ring-value" cx="32" cy="32" r="26" />
+                  </svg>
+                  <span>40%</span>
+                </div>
+              </div>
+
+              <ul class="preview-list">
+                <li class="done">
+                  <span class="pcheck">✓</span>
+                  <span>完成《互联网应用开发技术》项目报告初稿</span>
+                </li>
+                <li class="done">
+                  <span class="pcheck">✓</span>
+                  <span>给 Flowlist 加上深色模式</span>
+                </li>
+                <li>
+                  <span class="pcheck"></span>
+                  <span>阅读《设计中的设计》20 页</span>
+                </li>
+                <li>
+                  <span class="pcheck"></span>
+                  <span>晚上 8 点去操场跑步</span>
+                </li>
+              </ul>
+
+              <div class="preview-add"><b>＋</b> 添加一件要做的事…</div>
+            </div>
+          </div>
+
+          <span class="float-chip chip-a">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 3 1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9Z" />
+            </svg>
+            今日已完成 2 件
+          </span>
+          <span class="float-chip chip-b">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+            数据已同步
+          </span>
+        </div>
+      </section>
+
+      <!-- 功能 -->
+      <section class="features" id="features">
+        <div class="section-head" data-reveal>
+          <p class="section-kicker">为什么是 Flowlist</p>
+          <h2>少一点干扰，<br />多一点完成。</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="m12 3 1.9 4.9L19 9.8l-5.1 1.9L12 16.6l-1.9-4.9L5 9.8l5.1-1.9Z"
+                />
+                <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9Z" />
+              </svg>
+            </div>
+            <h3>打开就能用</h3>
+            <p>没有复杂的项目管理，一个大输入框，回车即添加。把注意力留给「做完」本身。</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="5" />
+                <circle cx="12" cy="12" r="1" />
+              </svg>
+            </div>
+            <h3>完成度一眼看清</h3>
+            <p>每完成一件，进度环和统计数字即时更新。今天做了多少，不用再靠回忆。</p>
+          </article>
+
+          <article class="feature-card" data-reveal>
+            <div class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+              </svg>
+            </div>
+            <h3>亮暗随心</h3>
+            <p>跟随系统，也可以一键切换。夜晚打开时不刺眼，白天看依旧清晰。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 完成度 -->
+      <section class="split" id="design">
+        <div class="split-copy" data-reveal>
+          <p class="section-kicker">完成度</p>
+          <h2>进度，<br />一眼看清。</h2>
+          <p>
+            全部、进行中、已完成三种视图随时切换。每完成一件，环形进度和数字会一起前进；全部完成时，会有一点刚刚好的轻松。
+          </p>
+          <a class="link-arrow" href="/register">
+            现在就试试
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+        </div>
+
+        <div class="split-visual" data-reveal>
+          <div class="stat-card">
+            <div class="stat-head">
+              <span>清单完成度</span>
+              <span class="stat-badge">实时</span>
+            </div>
+            <div class="stat-number">
+              <strong data-count="68">68</strong><span>%</span>
+            </div>
+            <div class="stat-bar"><span style="width: 68%"></span></div>
+            <ul class="stat-rows">
+              <li><span class="dot dot-blue"></span>全部待办 <b>25</b></li>
+              <li><span class="dot dot-green"></span>已完成 <b>17</b></li>
+              <li><span class="dot dot-gray"></span>待完成 <b>8</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 开始 -->
+      <section class="cta" id="start">
+        <div class="cta-panel" data-reveal>
+          <p class="section-kicker">从今天开始</p>
+          <h2>给今天一个<br />清爽的开始。</h2>
+          <p>30 秒注册，待办自动保存到云端。不用安装，打开浏览器就能用。</p>
+          <a class="btn btn-light btn-lg" href="/register" data-cta>
+            <span data-cta-label>创建我的清单</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <span class="cta-note">已有账号？<a href="/login">直接登录</a></span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>© 2026 Flowlist · 互联网应用开发技术课程项目</span>
+        <div class="footer-links">
+          <a href="/login">登录</a>
+          <a href="/register">注册</a>
+          <a href="#features">功能</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/common.js"></script>
+    <script src="/assets/landing.js"></script>
+  </body>
+</html>

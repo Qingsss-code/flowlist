@@ -1,0 +1,19 @@
+{
+  "name": "flowlist",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Flowlist 流光清单 —— 登录注册 + 云端同步的待办清单（HTML/CSS/JS + Vercel Functions + Neon）",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js",
+    "build:netlify": "node scripts/build-netlify.js",
+    "test:api": "node scripts/api-test.js"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "bcryptjs": "^2.4.3"
+  }
+}

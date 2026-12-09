@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>我的清单 · Flowlist</title>
+    <meta name="description" content="Flowlist 待办清单：添加、完成、删除，实时查看完成度。" />
+    <meta name="theme-color" content="#f5f5f7" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/style.css" />
+    <link rel="stylesheet" href="/assets/app.css" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('flowlist.theme');
+          var theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.dataset.theme = theme;
+
+          // 未登录不渲染主界面，直接去登录页
+          if (!localStorage.getItem('flowlist.token')) {
+            window.location.replace('/login?next=%2Fapp');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="app-page">
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="/app" aria-label="Flowlist 我的清单">
+          <span class="brand-mark">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+          </span>
+          <span>Flowlist</span>
+        </a>
+
+        <div class="nav-actions">
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+              />
+            </svg>
+          </button>
+
+          <div class="user-area" id="user-area">
+            <button
+              class="user-chip"
+              id="user-chip"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="账号菜单"
+            >
+              <span class="avatar" id="avatar">F</span>
+              <span class="user-name" id="user-name">…</span>
+            </button>
+
+            <div class="user-menu" id="user-menu" role="menu" hidden>
+              <div class="menu-head">
+                <b id="menu-name">…</b>
+                <span id="menu-username">@…</span>
+              </div>
+              <button class="menu-item is-danger" id="logout" type="button" role="menuitem">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <path d="m16 17 5-5-5-5M21 12H9" />
+                </svg>
+                退出登录
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="app-greeting">
+        <p class="app-date"><span class="dot"></span><span id="today">今天</span></p>
+        <h1><span id="greeting">你好</span>，<span class="grad" id="display-name">朋友</span></h1>
+        <p>今天也，慢慢来。完成一件，就少一件。</p>
+      </section>
+
+      <section class="overview" aria-label="完成度统计">
+        <div class="progress-ring">
+          <svg viewBox="0 0 132 132">
+            <defs>
+              <linearGradient id="appRing" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#0a84ff" />
+                <stop offset="0.55" stop-color="#5e5ce6" />
+                <stop offset="1" stop-color="#bf5af2" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="66" cy="66" r="54" />
+            <circle class="ring-value" id="ring-value" cx="66" cy="66" r="54" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-percent"><span id="ring-percent">0</span><small>%</small></div>
+            <div class="ring-caption">已完成</div>
+          </div>
+        </div>
+
+        <div class="overview-body">
+          <p class="overview-label">整体完成度</p>
+          <h2 class="overview-title" id="overview-title">正在加载你的清单…</h2>
+          <p class="overview-caption" id="overview-caption">稍等一下，马上就好。</p>
+          <div class="stats-row">
+            <span class="stat-pill"><span class="dot dot-blue"></span>全部 <b id="stat-total">0</b></span>
+            <span class="stat-pill"><span class="dot dot-gray"></span>待完成 <b id="stat-pending">0</b></span>
+            <span class="stat-pill"><span class="dot dot-green"></span>已完成 <b id="stat-completed">0</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="composer">
+        <form class="composer-form" id="add-form" autocomplete="off">
+          <input
+            id="add-input"
+            type="text"
+            maxlength="120"
+            placeholder="添加一件要做的事…"
+            aria-label="待办内容"
+          />
+          <button class="add-btn" id="add-btn" type="submit" aria-label="添加待办" disabled>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </form>
+        <p class="composer-hint"><kbd>Enter</kbd> 快速添加 · 最多 120 个字</p>
+      </section>
+
+      <section class="list-section" aria-label="待办列表">
+        <div class="list-head">
+          <div class="segmented" id="filters" style="--i: 0" role="tablist" aria-label="筛选待办">
+            <span class="segmented-pill" aria-hidden="true"></span>
+            <button class="is-active" type="button" data-filter="all" role="tab" aria-selected="true">
+              全部 <em id="count-all">0</em>
+            </button>
+            <button type="button" data-filter="active" role="tab" aria-selected="false">
+              进行中 <em id="count-active">0</em>
+            </button>
+            <button type="button" data-filter="completed" role="tab" aria-selected="false">
+              已完成 <em id="count-completed">0</em>
+            </button>
+          </div>
+          <span class="list-count" id="list-count">共 0 项</span>
+        </div>
+
+        <div class="skeleton-list" id="skeleton" aria-hidden="true">
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+
+        <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+
+        <div class="empty" id="empty" hidden>
+          <div class="empty-art">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12h-6l-2 3h-4l-2-3H2" />
+              <path
+                d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+              />
+            </svg>
+          </div>
+          <h3 id="empty-title">清单还是空的</h3>
+          <p id="empty-text">从上面添加第一件小事吧，哪怕只是「喝一杯水」。</p>
+          <div class="empty-suggestions" id="empty-suggestions">
+            <button class="suggestion" type="button" data-suggest="阅读 20 页书">阅读 20 页书</button>
+            <button class="suggestion" type="button" data-suggest="整理今天的实验数据">整理实验数据</button>
+            <button class="suggestion" type="button" data-suggest="出去走一走，晒晒太阳">出去走一走</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-foot">Flowlist · 数据保存在 Neon 云端 · 刷新页面也不会丢</footer>
+    </main>
+
+    <div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+    <script src="/assets/common.js"></script>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
