@@ -34,9 +34,9 @@
 ## 二、技术栈
 
 - **前端**：HTML5 + CSS3（自定义属性、Grid/Flex、View Transitions）+ 原生 JavaScript（ES2020）
-- **后端**：Vercel Node.js Serverless Functions（`/api` 目录，CommonJS）
-- **数据库**：Neon PostgreSQL，驱动 `@neondatabase/serverless`（HTTP，无需连接池）
-- **密码**：`bcryptjs`（cost 10）
+- **后端**：Vercel / Netlify / Render 上的 Node.js 函数；本项目零 npm 依赖
+- **数据库**：Neon PostgreSQL，内置轻量 HTTP 客户端（源自 `@neondatabase/serverless`，MIT）
+- **密码**：内置 `bcryptjs`（cost 10）
 - **登录态**：HMAC-SHA256 签名 token（`AUTH_SECRET`），存于 localStorage
 - **部署**：Vercel / Netlify / Render（无构建步骤；项目内已带三套配置）
 
@@ -84,6 +84,7 @@ flowlist/
 │  ├─ db.js                      # 数据层入口（Neon / 本地文件自动选择）
 │  ├─ store-neon.js              # PostgreSQL 实现 + 建表 + 种子数据
 │  ├─ store-file.js              # 本地预览用的 JSON 文件实现
+│  ├─ vendor/                    # 内置 Neon HTTP 客户端 / bcrypt（无 npm 依赖）
 │  ├─ auth.js                    # 密码哈希 / token / 用户校验
 │  ├─ http.js                    # JSON 响应 / 请求体 / 错误处理
 │  └─ errors.js
@@ -134,10 +135,10 @@ app_meta(key, value, updated_at)   -- 记录演示数据只播种一次
 
 ## 六、本地运行
 
-需要 Node.js 22+（Vercel 默认使用 22.x；仅本地预览需要，部署不需要）。
+需要 Node.js 22+（Vercel / Netlify 默认使用 22.x；仅本地预览需要，部署不需要）。
+项目没有 npm 依赖，**不需要 `npm install`**，直接：
 
 ```bash
-npm install
 npm run dev
 # 打开 http://localhost:3000
 ```
